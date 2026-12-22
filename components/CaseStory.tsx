@@ -34,7 +34,7 @@ export default function CaseStory({ data }: { data: StoryCase }) {
               {data.display}
             </p>
             <div className={styles.meta}>
-              <Link href="/#work" className={styles.back}>
+              <Link href="/#work" className={`textLink ${styles.back}`}>
                 ← Work
               </Link>
               <span className={styles.kind}>{data.kind}</span>
@@ -63,7 +63,11 @@ export default function CaseStory({ data }: { data: StoryCase }) {
           {data.next.slug ? (
             <Link href={`/work/${data.next.slug}`} className={styles.nextLink}>
               <span className={styles.nextName}>Next</span>
-              <span className={styles.nextTitle}>{data.next.title} →</span>
+              <span className={styles.nextTitle}>
+                <span className="textLink">
+                  {data.next.title} <span className="arrow">→</span>
+                </span>
+              </span>
               <NextThumb next={data.next} />
             </Link>
           ) : (
@@ -76,7 +80,7 @@ export default function CaseStory({ data }: { data: StoryCase }) {
         </nav>
 
         <div className={styles.contact}>
-          <Contact />
+          <Contact talk={data.slug} />
         </div>
       </main>
     </>
@@ -108,7 +112,7 @@ function BlockView({ block }: { block: StoryBlock }) {
                 {block.note ? <p className={styles.sectionNote}>{block.note}</p> : null}
                 {block.link ? (
                   <p>
-                    <a className={styles.link} href={block.link.href} target="_blank" rel="noopener noreferrer">
+                    <a className={`textLink textLinkOn ${styles.link}`} href={block.link.href} target="_blank" rel="noopener noreferrer">
                       {block.link.label} ↗
                     </a>
                   </p>
@@ -129,7 +133,7 @@ function BlockView({ block }: { block: StoryBlock }) {
                 {block.items.map((item) => (
                   <li key={item.label}>
                     {item.href ? (
-                      <a className={styles.link} href={item.href} target="_blank" rel="noopener noreferrer">
+                      <a className={`textLink textLinkOn ${styles.link}`} href={item.href} target="_blank" rel="noopener noreferrer">
                         {item.label} ↗
                       </a>
                     ) : (

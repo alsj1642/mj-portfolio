@@ -3,11 +3,11 @@
   gap: 40px;
 }
 
-/* 왼쪽 판: 연회색 + 둥근 모서리 (그림 바탕 규칙) */
+/* 왼쪽 판: 연회색 + 각진 모서리 (그림 바탕 규칙) */
 .stage {
   display: grid;
   padding: 40px 24px;
-  border-radius: 24px;
+  border-radius: 0;
   background: #f5f5f5;
 }
 

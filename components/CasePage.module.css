@@ -286,7 +286,7 @@
 }
 
 .links a {
-  color: var(--green-text);
+  color: var(--ink);
   text-underline-offset: 4px;
   word-break: break-all;
 }
@@ -337,7 +337,7 @@
   height: 96px;
   margin-top: 24px;
   overflow: hidden;
-  border-radius: 16px 16px 0 0;
+  border-radius: 0;
 }
 
 /* 연락 칸: 구역 폭을 글 칸(720 + 좌우 여백)으로 줄여 가운데에 */

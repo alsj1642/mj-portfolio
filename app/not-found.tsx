@@ -16,8 +16,8 @@ export default function NotFound() {
         <p className={styles.code}>404</p>
         <h1 className={styles.title}>페이지를 찾을 수 없습니다</h1>
         <p className={styles.text}>주소가 바뀌었거나 없는 페이지입니다.</p>
-        <Link className={styles.link} href="/">
-          첫 화면으로 →
+        <Link className={`textLink textLinkOn ${styles.link}`} href="/">
+          첫 화면으로 <span className="arrow">→</span>
         </Link>
       </main>
     </>

@@ -6,10 +6,19 @@
   --line: #e6e6e6;
   --green-fill: #2be07a; /* 면 (스티커 등) */
   --green-text: #0f7b4a; /* 글자 (링크) */
+  --card: rgba(255, 255, 255, 0.55); /* 글이 든 카드: 불투명 유리처럼 뒤의 유리구가 흐릿하게 비치는 흰색 (2026-12-22 민정 요청) */
+  --marker: rgba(158, 138, 245, 0.34); /* 형광펜: 첫 화면 유리와 같은 라벤더 */
 
   /* 페이지 좌우 여백: 휴대폰 20 */
   --gutter: 20px;
   --page-max: 1440px;
+  --col-gap: 8px; /* 12칸 그리드의 칸 사이 */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --col-gap: 24px;
+  }
 }
 
 /* 넓은 화면: 좌우 여백 120 (1440보다 좁으면 같은 비율로 줄어듦) */
@@ -62,6 +71,13 @@ svg {
   display: block;
 }
 
+/* 메인의 모든 구역이 함께 쓰는 12칸 그리드 (2026-12-22) */
+.grid12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--col-gap);
+}
+
 /* 화면에는 안 보이지만 화면 낭독기와 검색에는 읽히는 글자 */
 .srOnly {
   position: absolute;
@@ -85,4 +101,78 @@ svg {
 /* Lenis가 켜지면 스크롤은 Lenis가 맡음 (CSS 부드러운 스크롤과 겹치지 않게) */
 html.lenis {
   scroll-behavior: auto;
+}
+
+/*
+  호버 규칙 (2026-12-22 민정 지시). 사이트 전체가 이 셋만 씀
+  1. 글자 링크 .textLink: 올리면 밑줄이 왼쪽에서 오른쪽으로 그려짐. .textLinkOn은 평소에도 옅은 밑줄이 보임
+  2. 화살표 .arrow: 링크에 올리면 오른쪽으로 4px
+  3. 카드 묶음 .cardGroup: 올린 카드만 진하게, 나머지는 살짝 흐리게
+*/
+.textLink {
+  --rest: transparent;
+  --line-w: 1px;
+  --line-y: 0px; /* 누르는 칸을 넓힌 링크는 밑줄을 글자 쪽으로 올림 */
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--rest), var(--rest));
+  background-repeat: no-repeat;
+  background-position: 0 calc(100% - var(--line-y));
+  background-size:
+    0% var(--line-w),
+    100% var(--line-w);
+  padding-bottom: 3px;
+}
+
+.textLinkOn {
+  --rest: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.arrow {
+  display: inline-block;
+}
+
+/* 키보드로 고를 때도 같은 밑줄 */
+.textLink:focus-visible,
+a:focus-visible .textLink {
+  background-size: 100% var(--line-w);
+}
+
+@media (hover: hover) {
+  .textLink:hover,
+  a:hover .textLink {
+    background-size: 100% var(--line-w);
+  }
+
+  .cardGroup [data-card]:hover {
+    background: var(--card);
+  }
+
+  /* 카드 말고 글만 흐리게: 카드째 흐리면 뒤 흐림 효과가 꺼지며 번쩍임 */
+  .cardGroup:has([data-card]:hover) [data-card]:not(:hover) > * {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .textLink {
+    transition: background-size 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .arrow {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .cardGroup [data-card] {
+    transition: background-color 0.25s ease-out;
+  }
+
+  .cardGroup [data-card] > * {
+    transition: opacity 0.25s ease-out;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover .arrow {
+    transform: translateX(4px);
+  }
 }

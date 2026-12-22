@@ -1,29 +1,52 @@
+import Link from "next/link";
+import { EMAIL, GITHUB } from "@/content/contact";
+import ContactChat from "./ContactChat";
+import CopyMail from "./CopyMail";
+import Section from "./Section";
 import styles from "./Contact.module.css";
 
 /*
   연락 = 페이지를 마무리하는 어두운 칸 (2026-12-22).
-  화면 폭 꽉 찬 #161616 바탕에 이메일 (2026-12-22: 이메일 크기를 줄이고 스티커는 뺌, 민정 요청).
-  연락처는 이메일과 GitHub (2026-12-22 민정 요청으로 GitHub 추가). 이력서는 파일이 준비되면 추가.
+  메인: 말풍선으로 고르고 한 줄 쓰면 메일 앱이 열림. 케이스 페이지: 메인의 대화로 이어지는 링크.
+  연락처는 이메일과 GitHub만.
 */
-const EMAIL = "aki_mj@naver.com";
-const GITHUB = "https://github.com/alsj1642";
+/** 맨 아래 작은 줄의 날짜: 사이트를 새로 만들어 올린 날 (한국 시간). 손으로 고치지 않아도 됨 */
+const UPDATED = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul" }).format(new Date()).replaceAll("-", ".");
 
-export default function Contact() {
+type ContactProps = {
+  no?: number;
+  /** 케이스 페이지에서: 메인 대화의 두 번째 말풍선이 이 프로젝트 이야기로 바뀜 */
+  talk?: string;
+};
+
+export default function Contact({ no, talk }: ContactProps) {
   return (
-    <section id="contact" className={styles.band} aria-labelledby="contact-title">
-      <div className={styles.inner}>
-        <h2 id="contact-title" className={styles.title}>
-          Contact
-        </h2>
+    <Section id="contact" no={no} title="Contact" dark>
+        {talk ? (
+          <Link className={`textLink textLinkOn ${styles.talk}`} href={`/?talk=${talk}#contact`}>
+            이 프로젝트 이야기하기 <span className="arrow">→</span>
+          </Link>
+        ) : (
+          <ContactChat />
+        )}
         <div className={styles.links}>
-          <a className={styles.email} href={`mailto:${EMAIL}`}>
-            {EMAIL}
-          </a>
-          <a className={styles.email} href={GITHUB} target="_blank" rel="noreferrer">
-            GitHub
+          <span className={styles.mail}>
+            <a className={`textLink ${styles.small}`} href={`mailto:${EMAIL}`}>
+              {EMAIL}
+            </a>
+            <CopyMail />
+          </span>
+          <a className={`textLink ${styles.small}`} href={GITHUB} target="_blank" rel="noreferrer">
+            GitHub ↗
           </a>
         </div>
-      </div>
-    </section>
+        <footer className={styles.foot}>
+          <span>© 2026 이민정</span>
+          <span>마지막 업데이트 {UPDATED}</span>
+          <a className={`textLink ${styles.top}`} href="#top">
+            맨 위로 ↑
+          </a>
+        </footer>
+    </Section>
   );
 }

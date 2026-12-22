@@ -30,7 +30,7 @@
   position: absolute;
   bottom: 24px;
   margin: 0;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -65,9 +65,13 @@
 }
 
 .detail {
-  display: grid;
-  gap: 40px;
+  row-gap: 40px;
   margin-top: 72px;
+}
+
+.side,
+.body {
+  grid-column: span 12;
 }
 
 .strengths {
@@ -84,9 +88,8 @@
   padding-block: 8px;
   font-weight: 700;
   line-height: 1.2;
+  --line-y: 2px;
   color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 .text {
@@ -106,13 +109,12 @@
   }
 
   .word:nth-child(3) {
-    padding-left: 0.8em;
+    padding-left: calc((100% + var(--col-gap)) / 12); /* 둘째 칸에서 시작 */
   }
 
   .who,
   .scroll {
     bottom: 32px;
-    font-size: 18px;
   }
 
   .intro {
@@ -124,9 +126,15 @@
   }
 
   .detail {
-    grid-template-columns: 4fr 5fr 3fr;
-    gap: 40px;
     margin-top: 120px;
+  }
+
+  .side {
+    grid-column: span 4;
+  }
+
+  .body {
+    grid-column: 5 / span 6;
   }
 
   .text {

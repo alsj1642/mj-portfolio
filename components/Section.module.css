@@ -1,68 +1,51 @@
 /* 구역 사이 간격: 휴대폰 64 · 넓은 화면 120 (DESIGN.md 4번) */
 .section {
+  margin-top: 64px;
+  scroll-margin-top: 24px; /* 메뉴를 눌러 내려왔을 때 라벨이 화면 맨 위에 붙지 않게 */
+}
+
+.inner {
   max-width: var(--page-max);
-  margin: 64px auto 0;
+  margin-inline: auto;
   padding-inline: var(--gutter);
-  scroll-margin-top: 24px; /* 메뉴를 눌러 내려왔을 때 제목이 화면 맨 위에 붙지 않게 */
 }
 
-.head {
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  margin-bottom: 24px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--line);
-}
-
-.title {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-/* 누를 수 있는 것이 아니라서 초록 대신 보조 글자색 (DESIGN.md 1번) */
-.count {
+/* 모든 구역이 같은 라벨: 크기 · 굵기 · 색을 여기서만 정함 */
+.label {
+  margin: 0 0 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
   font-size: 16px;
   font-weight: 700;
-  line-height: 1.2;
-  color: var(--ink-sub);
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+/* 페이지를 마무리하는 어두운 칸: 글자색만 뒤집음 */
+.dark {
+  padding-block: 64px;
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.dark .label {
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+@media (min-width: 960px) {
+  .label {
+    margin-bottom: 40px;
+    font-size: 18px;
+  }
+
+  .dark {
+    padding-block: 96px;
+  }
 }
 
 @media (min-width: 1200px) {
   .section {
     margin-top: 120px;
-  }
-
-  .head {
-    margin-bottom: 40px;
-    padding-bottom: 40px;
-  }
-
-  .title {
-    font-size: 32px;
-  }
-
-  .count {
-    font-size: 18px;
-  }
-}
-
-/* 제목은 왼쪽에 붙어 있고, 내용이 오른쪽에서 지나감 */
-@media (min-width: 960px) {
-  .aside {
-    display: grid;
-    grid-template-columns: 2fr 10fr;
-    gap: 40px;
-  }
-
-  .aside .head {
-    position: sticky;
-    top: 40px;
-    align-self: start;
-    margin: 0;
-    padding: 0;
-    border: 0;
   }
 }

@@ -23,8 +23,12 @@ const intelOneMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-site-mj-39f9.vercel.app"),
   title: "이민정 · UX/UI · Product Designer",
-  description: "대시보드부터 미니앱까지 디자인해요. 관제 화면 디자인 3년, 요즘은 AI로 재밌는 걸 만들고 출시해요.",
+  description: "대시보드부터 미니앱까지 디자인합니다. 관제 화면 디자인 3년, 요즘은 AI로 재밌는 걸 만들고 출시합니다.",
+  // 공유 그림은 app/opengraph-image.png, 탭 아이콘은 app/icon.svg (제목과 설명은 위 글을 그대로 씀)
+  openGraph: { type: "website", locale: "ko_KR", siteName: "이민정 포트폴리오" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

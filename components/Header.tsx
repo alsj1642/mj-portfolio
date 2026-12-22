@@ -11,14 +11,14 @@ const MENU = [
 export default function Header() {
   return (
     <header className={styles.header}>
-      <Link href="/" className={styles.logo}>
-        이민정
+      <Link href="/" className={`textLink ${styles.logo}`}>
+        LEE MINJUNG
       </Link>
       <nav aria-label="메뉴">
         <ul className={styles.menu}>
           {MENU.map((item) => (
             <li key={item.label}>
-              <Link href={item.href} className={styles.menuLink}>
+              <Link href={item.href} className={`textLink ${styles.menuLink}`}>
                 {item.label}
               </Link>
             </li>

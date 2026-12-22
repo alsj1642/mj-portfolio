@@ -1,0 +1,28 @@
+.lines {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* 유리 캔버스가 바탕을 칠하므로 그 바로 위, 글과 카드보다는 뒤 */
+  pointer-events: none;
+}
+
+.inner {
+  height: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.inner > span {
+  border-left: 1px solid rgba(22, 22, 22, 0.022);
+}
+
+.inner > span:last-child {
+  border-right: 1px solid rgba(22, 22, 22, 0.022);
+}
+
+/* 휴대폰에서는 세 칸마다 하나만 */
+@media (max-width: 767px) {
+  .inner > span:not(:nth-child(3n + 1)) {
+    border-left-color: transparent;
+  }
+}

@@ -1,0 +1,65 @@
+.eyes {
+  display: flex;
+  gap: 4px;
+}
+
+.eye {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+.eye::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+  translate: var(--look, 0 0);
+}
+
+@media (min-width: 960px) {
+  .eye {
+    width: 32px;
+    height: 32px;
+  }
+
+  .eye::after {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eye::after {
+    transition: translate 0.12s ease-out;
+  }
+}
+
+/* 마우스가 없는 기기: 천천히 좌우로 둘러봄 */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .eye::after {
+    animation: around 7s ease-in-out infinite;
+  }
+}
+
+@keyframes around {
+  0%,
+  15%,
+  100% {
+    translate: 0 0;
+  }
+
+  30%,
+  45% {
+    translate: -5px 0;
+  }
+
+  65%,
+  80% {
+    translate: 5px 0;
+  }
+}

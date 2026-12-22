@@ -1,10 +1,11 @@
 /* 페이지는 Contact 어두운 칸으로 끝나서 맨 아래 여백 없음 (2026-12-22) */
 .main {
+  position: relative;
   padding-bottom: 0;
 }
 
 /* 유리가 화면에 고정되어 따라오므로, 나머지 구역은 그 위에 */
-.main > * + * {
+.main > section {
   position: relative;
   z-index: 1;
 }

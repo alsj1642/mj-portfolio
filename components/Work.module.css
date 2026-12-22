@@ -1,21 +1,31 @@
 .grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px;
+  row-gap: 64px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.grid > li {
+  grid-column: span 12;
+}
+
+.no {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-sub);
+}
+
 .card {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
   color: var(--ink);
   text-decoration: none;
 }
 
-/* 썸네일: 셋 다 4:3 · 모서리 24 · 비치는 흰색 (2026-12-22 민정 요청, 전에는 연회색) */
+/* 썸네일: 셋 다 4:3 · 각진 모서리 (2026-12-22 민정 요청) · 비치는 흰색 (2026-12-22 민정 요청, 전에는 연회색) */
 .thumb {
   position: relative;
   display: flex;
@@ -25,7 +35,6 @@
   gap: 16px;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 24px;
   background: rgba(255, 255, 255, 0.55); /* 비치는 흰 카드: 뒤의 유리가 은은하게 보임 */
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
@@ -64,7 +73,7 @@
 }
 
 .title {
-  margin: 0;
+  margin: 8px 0 0;
   font-size: 20px;
   font-weight: 700;
   line-height: 1.3;
@@ -75,7 +84,6 @@
   font-size: 16px;
   line-height: 1.5;
   color: var(--ink-sub);
-  white-space: pre-line; /* 글에 적힌 줄바꿈 그대로 */
 }
 
 .meta {
@@ -84,6 +92,13 @@
   font-weight: 500;
   line-height: 1.3;
   color: var(--ink-sub);
+}
+
+.result {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 /* 누를 수 있는 카드: 마우스를 올리면 그림만 살짝 커짐 (판 · 모서리는 그대로, 효과는 이것 하나만) */
@@ -103,31 +118,28 @@
 
 .cardLink:focus-visible {
   outline-offset: 8px;
-  border-radius: 24px;
+  border-radius: 0;
 }
 
 @media (min-width: 768px) {
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 64px 24px;
+  .grid > li {
+    grid-column: span 4;
   }
 
-  /* 오른쪽 줄은 아래로 내려서 엇갈리게 */
-  .grid > li:nth-child(2) {
-    margin-top: 120px;
-  }
-
-  .grid > li:nth-child(3) {
-    margin-top: -120px;
+  /* 설명이 두 줄이 되는 폭에서도 아래 줄들의 높이가 맞게 */
+  .desc {
+    min-height: 3em;
   }
 }
 
 @media (min-width: 1200px) {
-  .grid {
-    gap: 80px 40px;
-  }
-
   .title {
     font-size: 24px;
+  }
+}
+
+@media (min-width: 1360px) {
+  .desc {
+    min-height: 0;
   }
 }

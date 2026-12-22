@@ -1,0 +1,16 @@
+/* 글자 아래쪽을 덮는 형광펜. 줄이 바뀌면 다음 줄로 이어서 그어짐 */
+.mark {
+  color: inherit;
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 96% / 100% 34%;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .mark {
+    background-size: 0% 34%;
+    transition: background-size 0.8s cubic-bezier(0.3, 0.6, 0.3, 1);
+  }
+
+  .drawn {
+    background-size: 100% 34%;
+  }
+}
