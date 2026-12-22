@@ -6,7 +6,7 @@ import Section from "./Section";
 import styles from "./Contact.module.css";
 
 /*
-  연락 = 페이지를 마무리하는 어두운 칸 (2026-12-22).
+  연락 = 페이지의 마지막 구역. 다른 구역과 같은 흰 바탕이고 유리 방울이 여기서 멈춤 (2026-12-22).
   메인: 말풍선으로 고르고 한 줄 쓰면 메일 앱이 열림. 케이스 페이지: 메인의 대화로 이어지는 링크.
   연락처는 이메일과 GitHub만.
 */
@@ -21,7 +21,7 @@ type ContactProps = {
 
 export default function Contact({ no, talk }: ContactProps) {
   return (
-    <Section id="contact" no={no} title="Contact" dark>
+    <Section id="contact" no={no} title="Contact">
         {talk ? (
           <Link className={`textLink textLinkOn ${styles.talk}`} href={`/?talk=${talk}#contact`}>
             이 프로젝트 이야기하기 <span className="arrow">→</span>

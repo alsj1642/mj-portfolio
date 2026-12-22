@@ -1,12 +1,13 @@
-/* 어두운 칸 위의 대화. 모서리는 사이트 전체와 같이 각지게, 꼬리로 말풍선임을 보여 줌 */
+/* 흰 바탕 위의 대화. 말풍선은 아주 옅은 회색. 모서리는 사이트 전체와 같이 각지게, 꼬리로 말풍선임을 보여 줌 */
 .chat {
+  --bubble: #f3f3f3;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   column-gap: 20px;
 }
 
 .face {
-  padding-top: 11px; /* 첫 말풍선 가운데에 눈높이를 맞춤 */
+  padding-top: 4px; /* 첫 말풍선 가운데에 눈높이를 맞춤 */
 }
 
 .log {
@@ -22,8 +23,8 @@
   max-width: 100%;
   margin: 0;
   padding: 10px 16px;
-  background: #2c2c2c;
-  color: #ffffff;
+  background: var(--bubble);
+  color: var(--ink);
   font-size: 16px;
   line-height: 1.6;
 }
@@ -37,22 +38,20 @@
   right: 100%;
   border-style: solid;
   border-width: 0 10px 10px 0;
-  border-color: transparent #2c2c2c transparent transparent;
+  border-color: transparent var(--bubble) transparent transparent;
 }
 
 .mine {
   align-self: flex-end;
   margin-block: 8px;
   margin-right: 10px; /* 꼬리 끝이 칸 오른쪽 끝에 맞게 */
-  background: #ffffff;
-  color: var(--ink);
 }
 
 .mine::before {
   right: auto;
   left: 100%;
   border-width: 10px 10px 0 0;
-  border-color: #ffffff transparent transparent transparent;
+  border-color: var(--bubble) transparent transparent transparent;
 }
 
 .replies {
@@ -66,10 +65,10 @@
 .send {
   min-height: 44px; /* 손가락으로 누르기 쉽게 */
   padding: 8px 16px;
-  border: 1px solid #6b6b6b;
+  border: 1px solid #8c8c8c;
   border-radius: 0;
   background: transparent;
-  color: #ffffff;
+  color: var(--ink);
   font: inherit;
   font-size: 15px;
   line-height: 1.4;
@@ -90,7 +89,7 @@ a.reply {
   padding: 8px 0;
   border: 0;
   background: transparent;
-  color: #ffffff;
+  color: var(--ink);
   font: inherit;
   font-size: 15px;
   cursor: pointer;
@@ -114,11 +113,11 @@ a.reply {
   flex: 1;
   min-width: 0;
   padding: 12px 16px;
-  border: 1px solid #6b6b6b;
+  border: 1px solid #8c8c8c;
   border-right: 0;
   border-radius: 0;
-  background: transparent;
-  color: #ffffff;
+  background: var(--bg);
+  color: var(--ink);
   font: inherit;
   font-size: 16px; /* 이보다 작으면 아이폰이 화면을 확대함 */
   line-height: 1.6;
@@ -126,15 +125,15 @@ a.reply {
 }
 
 .input::placeholder {
-  color: #a6a6a6;
+  color: #6b6b6b;
   opacity: 1;
 }
 
 .send {
   flex: none;
-  border-color: #ffffff;
-  background: #ffffff;
-  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
   font-weight: 700;
 }
 
@@ -143,25 +142,25 @@ a.reply {
 .send:focus-visible,
 .again:focus-visible {
   position: relative;
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
 .note {
   min-height: 22px; /* 안내가 나타나도 아래가 밀리지 않게 */
   margin: 8px 0 0;
-  color: #b3b3b3;
+  color: var(--ink-sub);
   font-size: 14px;
   line-height: 1.6;
 }
 
 @media (hover: hover) {
   .reply:hover {
-    border-color: #ffffff;
+    border-color: var(--ink);
   }
 
   .send:hover {
-    background: #e6e6e6;
+    background: #333333;
   }
 }
 
@@ -206,7 +205,7 @@ a.reply {
 
   .input {
     flex: none;
-    border-right: 1px solid #6b6b6b;
+    border-right: 1px solid #8c8c8c;
     border-bottom: 0;
   }
 }
@@ -221,7 +220,7 @@ a.reply {
   .face {
     grid-column: 1 / span 4;
     justify-self: end;
-    padding-top: 10px;
+    padding-top: 0;
   }
 
   .talk {

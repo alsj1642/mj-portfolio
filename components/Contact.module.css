@@ -6,7 +6,7 @@
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  color: #ffffff;
+  color: var(--ink);
   --line-w: 2px;
 }
 
@@ -30,16 +30,16 @@
 
 .small {
   padding-block: 4px;
-  color: #ffffff;
+  color: var(--ink);
 }
 
 .copy {
   min-height: 32px;
   padding: 4px 12px;
-  border: 1px solid #6b6b6b;
+  border: 1px solid #8c8c8c;
   border-radius: 0;
   background: transparent;
-  color: #ffffff;
+  color: var(--ink);
   font: inherit;
   font-size: 14px;
   cursor: pointer;
@@ -48,7 +48,7 @@
 .copy:focus-visible,
 .small:focus-visible,
 .talk:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
 
@@ -57,14 +57,14 @@
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
-  color: #ffffff;
+  color: var(--ink);
   font-size: 14px;
   white-space: nowrap;
 }
 
 @media (hover: hover) {
   .copy:hover {
-    border-color: #ffffff;
+    border-color: var(--ink);
   }
 }
 
@@ -73,13 +73,14 @@
   flex-wrap: wrap;
   gap: 8px 24px;
   margin-top: 64px;
+  padding-bottom: 48px;
   font-size: 14px;
   line-height: 1.4;
-  color: #b3b3b3; /* 어두운 바탕 위 보조 글자 */
+  color: var(--ink-sub);
 }
 
 .top {
-  color: #ffffff;
+  color: var(--ink);
 }
 
 @media (min-width: 640px) {

@@ -55,7 +55,7 @@ void main(){vec2 u=vec2(v.x*R.x-G.x,G.y-(1.-v.y)*R.y)/G.z;   // G: 유리 자리
 
 /** 2단계: 바탕 → 유리 → 글자를 겹치고, 마우스가 닿은 쪽만 유리가 글자를 꺾음 */
 export const COMPOSITE = `#version 300 es
-precision highp float;in vec2 v;out vec4 o;uniform vec2 R;uniform vec4 B;uniform float dep,T,tone;uniform float E;uniform vec4 L[32];uniform vec2 P[32];uniform int N;uniform vec4 S;   // S: 첫 화면 칸의 폭 · 높이, 스크롤, 아래를 흐릴지
+precision highp float;in vec2 v;out vec4 o;uniform vec2 R;uniform vec4 B;uniform float dep,T,tone;uniform float E;uniform vec4 L[48];uniform vec2 P[48];uniform int N;uniform vec4 S;   // S: 첫 화면 칸의 폭 · 높이, 스크롤, 아래를 흐릴지
 uniform vec3 C[10];uniform vec3 D;uniform sampler2D orb,txt,geo;
 // 좌표는 모두 css px, 왼쪽 위가 0
 vec4 ob(vec2 p){vec2 u=p/R;return texture(orb,vec2(u.x,1.-u.y));}

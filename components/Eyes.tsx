@@ -29,8 +29,10 @@ export default function Eyes({ blink }: { blink?: boolean }) {
           const dx = clientX - (box.left + box.width / 2);
           const dy = clientY - (box.top + box.height / 2);
           const far = Math.hypot(dx, dy) || 1;
-          const reach = Math.min(box.width * 0.22, far * 0.2); // 눈동자가 흰자 밖으로 나가지 않는 거리
-          eye.style.setProperty("--look", `${((dx / far) * reach).toFixed(1)}px ${((dy / far) * reach).toFixed(1)}px`);
+          // 눈동자가 흰자 밖으로 나가지 않는 거리. 눈이 세로로 길어 위아래로 더 많이 움직임
+          const x = Math.min(box.width * 0.19, far * 0.2);
+          const y = Math.min(box.height * 0.29, far * 0.2);
+          eye.style.setProperty("--look", `${((dx / far) * x).toFixed(1)}px ${((dy / far) * y).toFixed(1)}px`);
         }
       });
     };

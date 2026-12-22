@@ -173,8 +173,8 @@ export default function GlassStage({ children }: { children: React.ReactNode }) 
     let last = 0;
     let intro = 0;
     let lines: { top: number; bottom: number; sink: number; cells: number[][] }[] = [];
-    const cellBox = new Float32Array(32 * 4);
-    const cellMove = new Float32Array(32 * 2);
+    const cellBox = new Float32Array(48 * 4);
+    const cellMove = new Float32Array(48 * 2);
     let cells = 0;
     let risen = true; // 보이는 줄이 모두 올라왔는지
     const wave = { size: 0, flow: 0, from: 0 }; // 스크롤이 일으키는 물결
@@ -193,19 +193,21 @@ export default function GlassStage({ children }: { children: React.ReactNode }) 
     const drops = DROPS.map((drop) => ({ ...drop, x: 0, y: 0, vx: 0, vy: 0 }));
     const dropData = new Float32Array(DROPS.length * 4);
 
-    /** 스크롤에 따라 유리가 갈 자리: 첫 화면 가운데 → 큰 문장 오른쪽에 크게 → Work 왼쪽 → About 오른쪽에 작게 */
+    /** 스크롤에 따라 유리가 갈 자리: 첫 화면 가운데 → 큰 문장 오른쪽에 크게 → Work 왼쪽 → About 오른쪽에 작게 → Contact 왼쪽 빈 칸에서 멈춤 */
     function pose() {
       if (still) return home;
       const box = (id: string) => document.getElementById(id)?.getBoundingClientRect();
       const intro = box("intro");
       const work = box("work");
       const about = box("about");
-      if (!intro || !work || !about) return home;
+      const contact = box("contact");
+      if (!intro || !work || !about || !contact) return home;
       const at = page.scroll;
       const end = document.documentElement.scrollHeight - innerHeight;
       const big = { x: width * (wide ? 0.96 : 1), y: height * 0.5, r: home.r * (wide ? 1.55 : 1.3) };
       const left = { x: width * (wide ? 0.06 : 0), y: height * 0.56, r: home.r * 1.25 };
       const right = { x: width * (wide ? 0.85 : 0.95), y: height * 0.42, r: home.r * 0.85 };
+      const rest = { x: width * (wide ? 0.16 : 0.9), y: height * (wide ? 0.68 : 0.62), r: home.r * (wide ? 0.62 : 0.7) };
       const stops = [
         { at: 0, ...home },
         { at: at + intro.top - height * 0.1, ...big },
@@ -213,9 +215,11 @@ export default function GlassStage({ children }: { children: React.ReactNode }) 
         { at: at + work.top - height * 0.1, ...left },
         { at: Math.min(at + about.top - height, end - height * 0.4), ...left },
         { at: Math.min(at + about.top - height * 0.4, end), ...right },
+        { at: Math.min(at + contact.top - height * 0.95, end - height * 0.5), ...right },
+        { at: Math.min(at + contact.top - height * 0.2, end), ...rest },
       ];
       const next = stops.findIndex((stop) => stop.at > at);
-      if (next < 0) return right;
+      if (next < 0) return rest;
       const [from, to] = [stops[Math.max(0, next - 1)], stops[next]];
       const k = smooth(from.at, to.at, at);
       return { x: from.x + (to.x - from.x) * k, y: from.y + (to.y - from.y) * k, r: from.r + (to.r - from.r) * k };
@@ -259,7 +263,7 @@ export default function GlassStage({ children }: { children: React.ReactNode }) 
         const start = height * (0.05 + line.sink * 0.11);
         if (line.sink >= 0 && page.scroll > start) settled = false;
         line.cells.forEach(([left, right], n) => {
-          if (cells >= 32) return;
+          if (cells >= 48) return;
           // 글자마다 조금씩 다른 때에 가라앉게
           const late = ((n * 7 + line.sink * 3) % 5) * 0.035 * height;
           const sunk = line.sink < 0 ? 0 : smooth(start + late, start + late + height * 0.2, page.scroll);

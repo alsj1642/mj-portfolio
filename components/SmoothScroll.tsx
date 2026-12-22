@@ -3,6 +3,7 @@
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { addSectionSnap } from "@/lib/sectionSnap";
 
 /**
  * 사이트 전체 부드러운 스크롤 (Lenis).
@@ -21,6 +22,11 @@ export default function SmoothScroll() {
       lenisRef.current = null;
     };
   }, []);
+
+  // 메인에서만: 조금 움직이고 멈추면 섹션 시작에 안착
+  useEffect(() => {
+    if (pathname === "/" && lenisRef.current) return addSectionSnap(lenisRef.current);
+  }, [pathname]);
 
   // 다른 페이지로 넘어가면 맨 위에서 시작.
   // 스크롤이 미끄러지는 중에 링크를 누르면 Lenis가 남은 움직임을 새 페이지에서 이어 가서 중간에 멈추던 문제 (2026-12-18)

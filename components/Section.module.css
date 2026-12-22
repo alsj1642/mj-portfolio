@@ -21,26 +21,10 @@
   color: var(--ink);
 }
 
-/* 페이지를 마무리하는 어두운 칸: 글자색만 뒤집음 */
-.dark {
-  padding-block: 64px;
-  background: var(--ink);
-  color: #ffffff;
-}
-
-.dark .label {
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
-}
-
 @media (min-width: 960px) {
   .label {
     margin-bottom: 40px;
     font-size: 18px;
-  }
-
-  .dark {
-    padding-block: 96px;
   }
 }
 

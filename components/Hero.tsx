@@ -4,8 +4,8 @@ import Reveal from "./Reveal";
 import styles from "./Hero.module.css";
 
 // 큰 글씨는 brand.md "1. 한 줄 소개"의 두 문장 그대로. 바꿀 때는 brand.md를 먼저 고치기.
-const WORDS = ["대시보드부터", "미니앱까지", "디자인합니다."]; // 유리 둘레에 엇갈려 놓는 세 줄
-const STATEMENT = ["관제 화면 디자인 3년,", "요즘은 AI로 재밌는 걸", "만들고 출시합니다."];
+const WORDS = ["숫자를 다듬던 3년,", "이제는 만지고 싶은", "화면을 만듭니다."]; // 유리 둘레에 엇갈려 놓는 세 줄
+const STATEMENT = ["요즘은 AI와 함께", "재밌는 걸 만들고", "직접 출시합니다."];
 // 강점 3개 (2026-12-22 민정이 정한 글, brand.md 3번과 같음)
 const STRENGTHS = ["데이터 시각화 · 관제 화면 설계", "AI로 기획부터 출시까지", "웹 · 모바일 · 대형 화면 UX/UI"];
 // 자세한 소개 (2026-12-22 민정이 정한 글, brand.md 1번과 같음). [[ ]]는 형광펜을 긋는 곳

@@ -14,9 +14,9 @@
   justify-content: space-evenly;
   height: 100%;
   margin: 0;
-  font-size: min(16.6vw, 13svh);
+  font-size: min(10.37vw, 11.05svh);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.412; /* 글씨만 15% 줄이고 줄 사이 거리는 전과 같게 (1.2 ÷ 0.85) */
   letter-spacing: -0.045em;
   white-space: nowrap;
 }
@@ -105,7 +105,7 @@
   }
 
   .words {
-    font-size: min(9.4vw, 17svh, 152px);
+    font-size: min(7.99vw, 14.45svh, 129px);
   }
 
   .word:nth-child(3) {
