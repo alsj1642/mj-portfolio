@@ -1,0 +1,77 @@
+/* 페이지 마지막: 화면 폭 꽉 찬 어두운 칸 (흰 Work → 연회색 · 흰 About → 어두운 Contact) */
+.band {
+  margin-top: 64px;
+  background: var(--ink);
+  color: #ffffff;
+  scroll-margin-top: 24px;
+}
+
+.inner {
+  position: relative;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 64px var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+}
+
+/* 어두운 바탕이라 흰 글자 + 밑줄로 누를 수 있다는 걸 보여 줌 */
+.email {
+  display: inline-block;
+  padding-block: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+  word-break: break-all; /* 아주 좁은 화면에서 주소가 화면 밖으로 나가지 않게 */
+}
+
+@media (hover: hover) {
+  .email:hover {
+    text-decoration-color: var(--green-fill);
+  }
+}
+
+.email:focus-visible {
+  outline-color: #ffffff;
+}
+
+@media (min-width: 960px) {
+  .inner {
+    padding-block: 96px;
+    gap: 32px;
+  }
+
+  .email {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .band {
+    margin-top: 120px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+}

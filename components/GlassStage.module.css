@@ -1,0 +1,65 @@
+/* 헤더 + 첫 화면을 감싸는 칸. 유리 캔버스는 화면에 고정되어 페이지 끝까지 글과 카드 뒤에 깔림 */
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas {
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100lvh; /* 휴대폰 주소창이 접혀도 크기가 바뀌지 않게 */
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage > :not(.canvas) {
+  position: relative; /* 글과 메뉴가 캔버스 위에 오게 */
+  z-index: 1;
+  width: 100%;
+}
+
+/* 움직임을 줄인 화면: 유리가 따라오지 않고 첫 화면에 멈춰 있음 */
+.still .canvas {
+  position: absolute;
+  height: 100svh;
+}
+
+.on .canvas {
+  opacity: 1;
+}
+
+/* 캔버스가 글자를 대신 그리므로 진짜 글자는 투명하게 (자리 · 링크 · 낭독기는 그대로) */
+.on [data-glass] {
+  color: transparent;
+  text-decoration-color: transparent;
+}
+
+/* 멈춘 화면에서는 캔버스가 첫 화면까지만 있으므로 그 아래 글자는 원래대로 보임 */
+.still [data-late] {
+  color: inherit;
+}
+
+/* 처음 열 때: 유리가 준비될 때까지 글자를 잠깐 숨김. 준비가 늦거나 유리를 못 그리는 기기에서는 1.6초 뒤 저절로 나타남 */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .stage [data-glass] {
+    animation: appear 0.9s 1.6s ease-out both;
+  }
+
+  .on [data-glass] {
+    animation: none;
+  }
+
+  .enter .canvas {
+    transition: opacity 1.2s ease-out;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

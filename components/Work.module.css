@@ -1,0 +1,133 @@
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* 썸네일: 셋 다 4:3 · 모서리 24 · 비치는 흰색 (2026-12-22 민정 요청, 전에는 연회색) */
+.thumb {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.55); /* 비치는 흰 카드: 뒤의 유리가 은은하게 보임 */
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* 관제실 사진: 자리를 가득 채움 */
+.fitCover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 휴대폰 화면: 테두리가 칸 밖으로 나갈 만큼 키워 장면이 칸을 꽉 채움. 스노우볼(화면 높이의 약 48% 지점)이 칸 가운데, 위아래는 잘림 */
+.fitPhone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 108%;
+  height: auto;
+  transform: translate(-50%, -47%);
+}
+
+/* 로고: 크게 + 아래 "준비 중" (세 칸의 그림 면적이 비슷해 보이게) */
+.fitLogo {
+  width: 80%;
+  height: auto;
+}
+
+.thumbNote {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-sub);
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.desc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-sub);
+  white-space: pre-line; /* 글에 적힌 줄바꿈 그대로 */
+}
+
+.meta {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-sub);
+}
+
+/* 누를 수 있는 카드: 마우스를 올리면 그림만 살짝 커짐 (판 · 모서리는 그대로, 효과는 이것 하나만) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cardLink .thumbImage {
+    transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .cardLink:hover .fitCover {
+    transform: scale(1.04);
+  }
+
+  .cardLink:hover .fitPhone {
+    transform: translate(-50%, -47%) scale(1.04);
+  }
+}
+
+.cardLink:focus-visible {
+  outline-offset: 8px;
+  border-radius: 24px;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 64px 24px;
+  }
+
+  /* 오른쪽 줄은 아래로 내려서 엇갈리게 */
+  .grid > li:nth-child(2) {
+    margin-top: 120px;
+  }
+
+  .grid > li:nth-child(3) {
+    margin-top: -120px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .grid {
+    gap: 80px 40px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}

@@ -1,0 +1,188 @@
+/* 왼쪽 제목 / 오른쪽 글. 휴대폰에서는 위아래로 (2026-12-22) */
+.rows {
+  display: grid;
+  gap: 64px;
+}
+
+.row {
+  display: grid;
+  gap: 24px;
+}
+
+.label,
+.cardTitle {
+  margin: 0;
+  font-weight: 700;
+}
+
+
+.label {
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.cardText {
+  margin: 0;
+  color: #333333; /* 유리 위에서도 또렷하게 보조 글자색보다 진하게 */
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards > li {
+  display: grid;
+}
+
+.card {
+  height: 100%;
+  padding: 24px;
+  border-radius: 24px; /* 작업 카드 그림과 같은 모서리 */
+  background: rgba(255, 255, 255, 0.55); /* 비치는 흰 카드: 뒤의 유리가 은은하게 보임 */
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.number {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ink-sub);
+}
+
+.cardTitle {
+  margin-top: 8px;
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.cardText {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.list {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.item,
+.tool {
+  display: grid;
+  gap: 4px;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.period {
+  color: #333333;
+}
+
+.note,
+.toolItems {
+  margin: 0;
+  color: #333333;
+}
+
+/* More about me: 제목과 글을 한 단계씩 작게 */
+.more {
+  display: grid;
+  gap: 16px;
+}
+
+.moreLabel,
+.moreTitle {
+  margin: 0;
+  font-weight: 600;
+}
+
+.moreLabel {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.moreCards {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.moreCard {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.55); /* 비치는 흰 카드: 뒤의 유리가 은은하게 보임 */
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.moreTitle {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.moreText {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333333;
+}
+
+@media (min-width: 768px) {
+  .moreCards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .moreCard {
+    padding: 24px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 960px) {
+  .rows {
+    gap: 96px;
+  }
+
+  .row {
+    grid-template-columns: 4fr 8fr;
+    gap: 40px;
+  }
+
+  .card {
+    padding: 32px;
+  }
+
+  .item {
+    grid-template-columns: 1fr auto;
+    column-gap: 24px;
+  }
+
+  .note {
+    grid-column: 1 / -1;
+  }
+
+  .tool {
+    grid-template-columns: 160px 1fr;
+  }
+}

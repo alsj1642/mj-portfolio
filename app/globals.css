@@ -1,0 +1,88 @@
+/* 색 · 여백 값은 DESIGN.md를 따라요. 값을 바꿀 때는 여기만 고치면 돼요. */
+:root {
+  --bg: #ffffff;
+  --ink: #161616;
+  --ink-sub: #5e5e5e;
+  --line: #e6e6e6;
+  --green-fill: #2be07a; /* 면 (스티커 등) */
+  --green-text: #0f7b4a; /* 글자 (링크) */
+
+  /* 페이지 좌우 여백: 휴대폰 20 */
+  --gutter: 20px;
+  --page-max: 1440px;
+}
+
+/* 넓은 화면: 좌우 여백 120 (1440보다 좁으면 같은 비율로 줄어듦) */
+@media (min-width: 1200px) {
+  :root {
+    --gutter: min(120px, 8.3333vw);
+  }
+}
+
+/* 스티커 모서리가 들리는 각도 (Peelable). 각도 값으로 등록해 두어야 부드럽게 바뀜 */
+@property --peel {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-pretendard), system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--green-text);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+img,
+svg {
+  display: block;
+}
+
+/* 화면에는 안 보이지만 화면 낭독기와 검색에는 읽히는 글자 */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 스크롤은 부드럽게. 움직임 줄이기를 켠 사람에게는 끔 */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Lenis가 켜지면 스크롤은 Lenis가 맡음 (CSS 부드러운 스크롤과 겹치지 않게) */
+html.lenis {
+  scroll-behavior: auto;
+}

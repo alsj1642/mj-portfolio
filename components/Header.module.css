@@ -1,0 +1,53 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding: 24px var(--gutter) 0;
+}
+
+.logo {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menuLink {
+  display: block;
+  padding-block: 8px; /* 손가락으로 누르기 쉽게 */
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .menuLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .header {
+    padding-top: 32px; /* 메뉴 위아래 8씩 더해져 피그마의 40과 같아짐 */
+  }
+
+  .menu {
+    gap: 40px;
+  }
+}

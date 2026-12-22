@@ -1,0 +1,22 @@
+/* 들어올 때 24px 아래에서 0.4초 동안 올라오며 나타남 */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.4s ease-out,
+      transform 0.4s ease-out;
+  }
+
+  /* 글: 조금 더 멀리서 천천히 올라옴 */
+  .drop {
+    transform: translateY(40px);
+    transition-duration: 1s;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .shown {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,40 @@
+/* 위치(left · top) · 크기(width) · 기울기(--tilt)는 Hero.module.css에서 정해요. */
+.sticker {
+  position: absolute;
+  translate: -50% -50%; /* left · top이 스티커의 한가운데를 가리키게 */
+}
+
+.diecut {
+  display: block;
+  filter: url(#diecut-sm);
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none; /* 기울기는 Peelable이 한 번에 걸어요 */
+}
+
+/* 모서리가 들리는 스티커: 테두리(함께 들림)와 그림자(바닥에 남음)를 나눔 */
+.edge {
+  filter: url(#diecut-edge-sm);
+}
+
+.ground {
+  filter: url(#diecut-shadow-sm);
+}
+
+@media (min-width: 1200px) {
+  .diecut {
+    filter: url(#diecut);
+  }
+
+  .edge {
+    filter: url(#diecut-edge);
+  }
+
+  .ground {
+    filter: url(#diecut-shadow);
+  }
+}

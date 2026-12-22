@@ -1,0 +1,523 @@
+/*
+  케이스 페이지. 글자 크기는 DESIGN.md 3번을 따라요.
+  제목 1: 48 / 30 · 제목 2: 32 / 24 · 본문: 18 / 16 · 작은 글자: 15 / 14 (넓은 화면 / 휴대폰)
+  글 칸은 화면 가운데에 최대 720. 화면 캡처는 같은 가운데 선에 맞추고, 큰 것은 글 칸보다 넓게.
+*/
+
+.main {
+  padding-bottom: 64px;
+}
+
+.article {
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ── 맨 위: 제목 · 한 줄 · 한눈에 ───────── */
+
+.top {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-top: 40px;
+}
+
+.back {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.back a {
+  display: inline-block;
+  padding-block: 8px;
+  color: var(--ink-sub);
+  text-decoration: none;
+}
+
+.title {
+  margin: 8px 0 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.summary {
+  max-width: 720px;
+  margin: 16px 0 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.facts {
+  max-width: 720px;
+  margin: 40px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.fact {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.fact dt {
+  font-weight: 500;
+  color: var(--ink-sub);
+}
+
+.fact dd {
+  margin: 0;
+}
+
+.hero {
+  margin-top: 40px;
+}
+
+/* ── 구역: 문제 · 내 역할 · 판단 · 과정 · 결과 · 배운 점 · 링크 ── */
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 64px;
+}
+
+/* 글 칸: 가운데에 최대 720 */
+.heading,
+.group,
+.inText {
+  width: 100%;
+  max-width: 720px;
+  justify-self: center;
+}
+
+.heading {
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* 소제목이 묶음 중간에 나오면 위를 더 띄워 덩어리를 나눔 */
+.group > * + .lead {
+  margin-top: 24px;
+}
+
+.text {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.25em;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.defs {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.defs dt {
+  font-weight: 700;
+}
+
+.defs dd {
+  margin: 0;
+}
+
+/* 넓은 화면 캡처: 글 칸보다 넓게, 페이지 폭을 다 씀 */
+.wide {
+  width: 100%;
+}
+
+/* 그림이 딸린 설명 묶음: 휴대폰에서는 그림 아래에 설명, 태블릿부터 그림 옆에 설명 */
+.shots {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.shotTerm,
+.shotDesc {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.shotTerm {
+  font-weight: 700;
+}
+
+@media (min-width: 768px) {
+  .shot {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: center;
+  }
+}
+
+/* 표: 휴대폰에서는 한 줄씩 세로로 풀어서 보여 줌 */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.table tr {
+  display: block;
+  padding-block: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.table tbody tr:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.table td {
+  display: block;
+  padding: 0;
+}
+
+.table td + td {
+  margin-top: 12px;
+}
+
+.table td::before {
+  content: attr(data-label);
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-sub);
+}
+
+.quotes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quotes blockquote {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--ink);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+.note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-sub);
+}
+
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.links li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+
+.linkLabel {
+  font-weight: 500;
+  color: var(--ink-sub);
+}
+
+.links a {
+  color: var(--green-text);
+  text-underline-offset: 4px;
+  word-break: break-all;
+}
+
+/* ── 다음 케이스 살짝 보이기 ─────────────── */
+
+.next {
+  max-width: var(--page-max);
+  margin: 64px auto 0;
+  padding-inline: var(--gutter);
+}
+
+.nextLink {
+  display: flex;
+  flex-direction: column;
+  max-width: 720px; /* 글 칸과 같은 자리 */
+  margin-inline: auto;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nextLabel {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink-sub);
+}
+
+.nextTitle {
+  margin-top: 8px;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.nextDesc {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-sub);
+}
+
+/* 다음 케이스의 대표 화면 윗부분만 보이게 자름 */
+.nextPeek {
+  display: block;
+  height: 96px;
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 16px 16px 0 0;
+}
+
+/* 연락 칸: 구역 폭을 글 칸(720 + 좌우 여백)으로 줄여 가운데에 */
+.contact {
+  --page-max: calc(720px + 2 * var(--gutter));
+}
+
+/* 누끼 그림(스노우볼 등): 회색 바탕 가운데에, 윗부분만 보이게 */
+.nextObject {
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  padding-top: 24px;
+  background: #f4f4f4;
+}
+
+.nextObject img {
+  width: auto;
+  height: 152px;
+}
+
+@media (hover: hover) {
+  .back a:hover,
+  .nextLink:hover .nextTitle {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* ── 넓은 화면 ───────────────────────────── */
+
+@media (min-width: 1200px) {
+  .main {
+    padding-bottom: 120px;
+  }
+
+  .top {
+    padding-top: 80px;
+  }
+
+  .back {
+    font-size: 15px;
+  }
+
+  .title {
+    font-size: 48px;
+    line-height: 1.25;
+  }
+
+  .summary {
+    margin-top: 24px;
+    font-size: 24px;
+    line-height: 1.5;
+  }
+
+  .fact {
+    grid-template-columns: 96px 1fr;
+    font-size: 15px;
+  }
+
+  .hero {
+    margin-top: 64px;
+    --row-max: 904px; /* 휴대폰 화면 두 장일 때: 한 장이 440 (내려받은 그림의 절반 크기 = 가장 선명한 크기) */
+  }
+
+  .section {
+    gap: 40px;
+    margin-top: 120px;
+  }
+
+  .heading {
+    padding-top: 40px;
+    font-size: 32px;
+  }
+
+  .shot {
+    gap: 40px;
+  }
+
+  .shotTerm,
+  .shotDesc {
+    font-size: 18px;
+  }
+
+  .lead {
+    font-size: 24px;
+  }
+
+  .group > * + .lead {
+    margin-top: 40px;
+  }
+
+  .text,
+  .list,
+  .defs,
+  .links,
+  .quotes blockquote {
+    font-size: 18px;
+  }
+
+  .note {
+    font-size: 15px;
+  }
+
+  /* 표를 표 모양 그대로 */
+  .table {
+    font-size: 16px;
+  }
+
+  .table thead {
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .table tr {
+    display: table-row;
+    border: 0;
+  }
+
+  .table th,
+  .table td {
+    display: table-cell;
+    padding: 16px 24px 16px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .table th {
+    padding-top: 0;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-sub);
+  }
+
+  .table td + td {
+    margin-top: 0;
+  }
+
+  .table td::before {
+    content: none;
+  }
+
+  .table td:first-child:not(:only-child) {
+    min-width: 160px;
+  }
+
+  .next {
+    margin-top: 120px;
+  }
+
+  .nextLink {
+    padding-top: 40px;
+  }
+
+  .nextLabel {
+    font-size: 15px;
+  }
+
+  .nextTitle {
+    font-size: 48px;
+    line-height: 1.25;
+  }
+
+  .nextDesc {
+    font-size: 18px;
+  }
+
+  .nextPeek {
+    height: 200px;
+    margin-top: 40px;
+  }
+
+  .nextObject {
+    padding-top: 32px;
+  }
+
+  .nextObject img {
+    height: 280px;
+  }
+}

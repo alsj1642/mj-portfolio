@@ -1,0 +1,173 @@
+.viewer {
+  display: grid;
+  gap: 40px;
+}
+
+/* 왼쪽 판: 연회색 + 둥근 모서리 (그림 바탕 규칙) */
+.stage {
+  display: grid;
+  padding: 40px 24px;
+  border-radius: 24px;
+  background: #f5f5f5;
+}
+
+/* 단계 화면을 모두 같은 칸에 겹쳐 둠 → 판 높이는 가장 큰 단계에 맞춰짐 */
+.screen {
+  grid-area: 1 / 1;
+  display: flex;
+  align-self: center; /* 판보다 작은 단계 화면은 판 가운데에 */
+  justify-content: center;
+  align-items: flex-start;
+  gap: 16px;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.screen.on {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen {
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s;
+  }
+}
+
+/* 휴대폰 화면 1장이면 넓게, 여러 장이면 나눠서 */
+.shot {
+  margin: 0;
+  flex: 0 1 calc((100% - (var(--n) - 1) * 16px) / var(--n));
+  max-width: 280px;
+}
+
+/* 가로로 긴 그림(눈 날리는 장면)은 휴대폰 화면보다 넓게 */
+.shot.landscape {
+  max-width: 440px;
+}
+
+.shot img {
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin-top: 8px;
+  color: var(--ink-sub);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* 오른쪽 단계 목록 (구분선 없이 간격으로만 나눔) */
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  align-content: center;
+}
+
+.itemHead {
+  margin: 0;
+  font: inherit;
+}
+
+.button {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-sub);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--green-text);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* 단계 번호: 누를 수 있는 것이라 진한 초록 */
+.num {
+  flex: none;
+  color: var(--green-text);
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  flex: 1;
+  font-size: 24px; /* 섹션 제목과 같은 크기 (제목 단계는 두 가지만) */
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.sign {
+  flex: none;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.open .button,
+.button:hover {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: color 0.2s ease;
+  }
+}
+
+.body {
+  padding: 0 0 16px 40px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.body p {
+  margin: 0 0 8px;
+}
+
+/* 단계 설명 아래 작은 회색 글 */
+.body .note {
+  margin-top: 16px;
+  color: var(--ink-sub);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+@media (min-width: 960px) {
+  .viewer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 64px;
+    align-items: center;
+  }
+
+  .stage {
+    padding: 64px 40px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .shot {
+    max-width: 300px;
+  }
+
+  .body {
+    padding-left: 48px;
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,159 @@
+/*
+  스티커 모서리 접힘 + 옮겨 붙이기. 설명은 Peelable.tsx.
+  --peel(0 → 1, 접힌 정도)은 globals.css에 숫자로 등록해 두어서 부드럽게 바뀌어요.
+  --w · --h(앞면 크기)와 --qmax(다 접혔을 때 모서리에서 접는 선까지 대각선 길이)는 자바스크립트가 넣어요.
+  접는 선은 모서리에서 대각선으로 --q 들어온 곳. --q = --qmax × --peel
+*/
+
+.peelable {
+  --peel: 0;
+  --q: calc(var(--qmax, 0px) * var(--peel));
+  z-index: 2; /* 가운데 글 칸(z-index 1)이 스티커를 덮지 않게 */
+  cursor: grab;
+  touch-action: none; /* 휴대폰: 스티커 위에서 밀면 화면 대신 스티커가 움직임 */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.held {
+  cursor: grabbing;
+}
+
+/* 접히는 모서리 → 가림 그라데이션 방향 (그라데이션 100% 끝이 그 모서리) */
+.peelable[data-corner="br"] {
+  --ang: 135deg;
+}
+.peelable[data-corner="bl"] {
+  --ang: 225deg;
+}
+.peelable[data-corner="tl"] {
+  --ang: 315deg;
+}
+.peelable[data-corner="tr"] {
+  --ang: 45deg;
+}
+
+/* 기울기는 전체를 감싼 이 칸에서 한 번만 */
+.frame {
+  position: relative;
+  display: flow-root; /* 안쪽 가림 칸의 음수 여백이 밖으로 새어 그림이 밀리지 않게 */
+  height: 100%;
+  rotate: var(--tilt, 0deg);
+}
+
+.layer {
+  display: block;
+  height: 100%;
+}
+
+/*
+  가림 칸: 테두리 · 그림자가 잘리지 않게 사방으로 48px 넓힘 (--pad).
+  넓힌 만큼 접는 선 위치를 보정: 그라데이션 끝에서 --q + 48 × √2
+*/
+.mask {
+  --pad: 48px;
+  --fold: calc(100% - var(--q) - var(--pad) * 1.4142);
+  position: relative;
+  display: block;
+  height: calc(100% + var(--pad) * 2);
+  margin: calc(var(--pad) * -1);
+  padding: var(--pad);
+}
+
+/* ① 나머지: 접힐 삼각형만 지움 */
+.restMask {
+  -webkit-mask-image: linear-gradient(var(--ang, 135deg), #000 var(--fold), transparent var(--fold));
+  mask-image: linear-gradient(var(--ang, 135deg), #000 var(--fold), transparent var(--fold));
+}
+
+/* 바닥 그림자 칸: 맨 아래에 깔림 */
+.ground {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  pointer-events: none;
+}
+
+/* ② 접힌 조각: 접는 선을 축으로 180° 돌려 거울상으로 뒤집어 놓음 */
+.flap {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  transform: rotate3d(var(--ax), var(--ay), 0, 180deg);
+  /* 조각 아래로 비치는 옅은 그림자 */
+  filter: drop-shadow(0 0 3px rgba(22, 22, 22, 0.22)) drop-shadow(0 1px 1px rgba(22, 22, 22, 0.12));
+}
+
+.flap > .mask {
+  height: calc(100% + var(--pad) * 2);
+}
+
+/* 조각 모양 = 접힐 삼각형 (이음매가 보이지 않게 1px 겹침) */
+.cornerMask {
+  -webkit-mask-image: linear-gradient(var(--ang, 135deg), transparent calc(var(--fold) - 1px), #000 calc(var(--fold) - 1px));
+  mask-image: linear-gradient(var(--ang, 135deg), transparent calc(var(--fold) - 1px), #000 calc(var(--fold) - 1px));
+}
+
+/* 흰 뒷면: 스티커 모양(흰 테두리 포함)을 거의 흰색으로 칠함 */
+.back {
+  filter: brightness(0) invert(0.97);
+}
+
+/* 뒷면의 음영: 접힌 선 쪽은 살짝 어둡고 끝으로 갈수록 밝게 → 종이가 둥글게 말린 느낌 */
+.shade {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  filter: brightness(0);
+  -webkit-mask-image:
+    linear-gradient(var(--ang, 135deg), transparent calc(var(--fold) - 1px), #000 calc(var(--fold) - 1px)),
+    linear-gradient(var(--ang, 135deg), rgba(0, 0, 0, 0.16) var(--fold), transparent calc(100% - var(--pad) * 1.4142));
+  mask-image:
+    linear-gradient(var(--ang, 135deg), transparent calc(var(--fold) - 1px), #000 calc(var(--fold) - 1px)),
+    linear-gradient(var(--ang, 135deg), rgba(0, 0, 0, 0.16) var(--fold), transparent calc(100% - var(--pad) * 1.4142));
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+/* 접는 선 위의 한 점을 회전 중심으로 (선 방향이 회전축) */
+.peelable[data-corner="br"] .flap {
+  --ax: 1;
+  --ay: -1;
+  transform-origin: calc((var(--w) + var(--h) - var(--q) * 1.4142) / 2) calc((var(--w) + var(--h) - var(--q) * 1.4142) / 2);
+}
+.peelable[data-corner="tl"] .flap {
+  --ax: -1;
+  --ay: 1;
+  transform-origin: calc(var(--q) * 0.7071) calc(var(--q) * 0.7071);
+}
+.peelable[data-corner="tr"] .flap {
+  --ax: -1;
+  --ay: -1;
+  transform-origin: calc(var(--w) - var(--q) * 1.4142) 0;
+}
+.peelable[data-corner="bl"] .flap {
+  --ax: 1;
+  --ay: 1;
+  transform-origin: 0 calc(var(--h) - var(--q) * 1.4142);
+}
+
+/* 움직임: 움직임 줄이기를 켜지 않은 사람에게만 (접는 선이 모서리에서 안쪽으로 들어옴) */
+@media (prefers-reduced-motion: no-preference) {
+  .peelable {
+    transition: --peel 0.35s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  /* 휴대폰: 누르고 있는 동안 */
+  .held {
+    --peel: 1;
+  }
+}
+
+/* 마우스: 올리면 접힘 */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .peelable:hover {
+    --peel: 1;
+  }
+}
